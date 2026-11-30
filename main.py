@@ -54,6 +54,7 @@ def main():
     elif resultLen == 1:
         musicToPlay = str(resultSearch[0])
 
+        print(f"[*] Playing {musicToPlay}")
         if mpvOptions is None:
             subprocess.run(["mpv", musicToPlay])
         else:
