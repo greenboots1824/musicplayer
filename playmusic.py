@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import sys
+import subprocess
 
 HELPMESSAGE=f"""Usage:\n  {sys.argv[0]} [OPTIONS] <SEARCH>
 Options:
@@ -27,8 +28,20 @@ def searchMusic(termToSearch):
     return filtered
 
 def main():
-    for i in searchMusic(term):
-        print(i)
+    if len(sys.argv) < 2:
+        usageHelp()
+        sys.exit(1)
+
+    term = sys.argv[1]
+
+    #for i in searchMusic(term):
+        #print(i)
+
+    musics = str(searchMusic(term)[0])
+    print(musics)
+    input()
+
+    subprocess.run(["mpv", musics])
 
 if __name__ == "__main__":
     main()
