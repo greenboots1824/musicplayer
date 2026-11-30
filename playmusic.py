@@ -6,19 +6,20 @@ import subprocess
 import argparse
 
 def parserOptions():
-    parser = argparse.ArgumentParser(description="A music player written in Python. Created by GreenBoots!")
+    parser = argparse.ArgumentParser(description="A music player written in Python. Created by GreenBoots!",
+                                     epilog="The music is life! ^-^")
 
     parser.add_argument('term',
-                        help="Search by this term in this device")
+                        help="search by this term in this device")
 
     # Pass arguments to MPV directly
     parser.add_argument('-o', '--options',
-                        help="Parse the arguments to pass directly to MPV Player")
+                        help="parse the arguments to pass directly to MPV Player")
 
     # Play all musics
     parser.add_argument('-a', '--all',
-                        type=bool,
-                        help="Select all files from the search")
+                        action='store_true',
+                        help="select all files from the search")
 
     return parser.parse_args()
 
