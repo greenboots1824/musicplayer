@@ -24,7 +24,12 @@ def parserOptions():
     return parser.parse_args()
 
 def searchMusic(termToSearch):
-    musicDir = (Path(os.getenv("HOME")) / "Music").resolve() # Linux only
+    musicDir = (Path(Path.home() / "Music")).resolve()
+
+    if musicDir.is_dir() is False:
+        print(f"[!] The music path doesn't exist!")
+        sys.exit(1)
+
     musicFiles = musicDir.rglob('*.mp3')
     filtered = []
 
