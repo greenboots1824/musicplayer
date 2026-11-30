@@ -52,28 +52,29 @@ def main():
         sys.exit(0)
 
     elif resultLen == 1:
-        musicToPlay = str(resultSearch[0])
+        musicToPlayPath = str(resultSearch[0])
+        musicToPlayName = str(resultSearch[0].stem)
 
-        print(f"[*] Playing {musicToPlay}")
+        print(f"[*] Playing \"{musicToPlayName}\"")
         if mpvOptions is None:
-            subprocess.run(["mpv", musicToPlay])
+            subprocess.run(["mpv", musicToPlayPath])
         else:
-            subprocess.run(["mpv", mpvOptions, musicToPlay])
+            subprocess.run(["mpv", mpvOptions, musicToPlayPath])
         sys.exit(0)
 
     elif args.all:
-        musicToPlay = ""
+        musicToPlayPath = ""
 
         for music in resultSearch:
-            musicToPlay += str(music) + " "
+            musicToPlayPath += str(music) + " "
 
-        musicToPlay.strip()
+        musicToPlayPath.strip()
 
         print(f"[*] Playing all the {resultLen} results")
         if mpvOptions is None:
-            subprocess.run(["mpv", musicToPlay])
+            subprocess.run(["mpv", musicToPlayPath])
         else:
-            subprocess.run(["mpv", mpvOptions, musicToPlay])
+            subprocess.run(["mpv", mpvOptions, musicToPlayPath])
 
     for number, music in enumerate(resultSearch, start=1):
         print(f"[{number}]\t{str(resultSearch[number-1].stem)}")
@@ -92,13 +93,14 @@ def main():
 
         break
 
-    musicToPlay = resultSearch[userChoice-1]
+    musicToPlayPath = resultSearch[userChoice-1]
+    musicToPlayName = str(musicToPlayPath.stem)
     
-    print(f"\n[*] Playing \"{musicToPlay.stem}\"")
+    print(f"\n[*] Playing \"{musicToPlayName}\"")
     if mpvOptions is None:
-        subprocess.run(["mpv", musicToPlay])
+        subprocess.run(["mpv", musicToPlayPath])
     else:
-        subprocess.run(["mpv", mpvOptions, musicToPlay])
+        subprocess.run(["mpv", mpvOptions, musicToPlayPath])
 
 if __name__ == "__main__":
     main()
