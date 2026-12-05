@@ -27,7 +27,7 @@ def searchMusic(termToSearch):
     musicDir = (Path(Path.home() / "Music")).resolve()
 
     if musicDir.is_dir() is False:
-        print(f"[!] The music path doesn't exist!")
+        print(f"[!] \"{str(musicDir)}\" doesn't exist!")
         sys.exit(1)
 
     musicFiles = musicDir.rglob('*.mp3')
@@ -44,10 +44,12 @@ def searchMusic(termToSearch):
 def main():
     args = parserOptions()
 
+    cmdToExecute = ["mpv"]
     term = args.term
     mpvOptions = args.options
 
-    print(f"[*] Searching for \"{term}\"")
+    if not mpvOptions is None:
+        cmdToExecute.append(mpvOptions)
 
     resultSearch = searchMusic(term)
     resultLen = len(resultSearch)
@@ -58,28 +60,23 @@ def main():
 
     elif resultLen == 1:
         musicToPlayPath = str(resultSearch[0])
-        musicToPlayName = str(resultSearch[0].stem)
+        musicToPlayName = str(resultSearch[0].stem) 
+
+        cmdToExecute.append(musicToPlayPath)
 
         print(f"[*] Playing \"{musicToPlayName}\"")
-        if mpvOptions is None:
-            subprocess.run(["mpv", musicToPlayPath])
-        else:
-            subprocess.run(["mpv", mpvOptions, musicToPlayPath])
+        subprocess.run(cmdToExecute)
+
         sys.exit(0)
 
-    elif args.all:
-        musicToPlayPath = ""
-
+    elif args.all is True:
         for music in resultSearch:
-            musicToPlayPath += str(music) + " "
-
-        musicToPlayPath.strip()
+            cmdToExecute.append(str(music))
 
         print(f"[*] Playing all the {resultLen} results")
-        if mpvOptions is None:
-            subprocess.run(["mpv", musicToPlayPath])
-        else:
-            subprocess.run(["mpv", mpvOptions, musicToPlayPath])
+        subprocess.run(cmdToExecute)
+
+        sys.exit(0)
 
     for number, music in enumerate(resultSearch, start=1):
         print(f"[{number}]\t{str(resultSearch[number-1].stem)}")
@@ -100,12 +97,11 @@ def main():
 
     musicToPlayPath = resultSearch[userChoice-1]
     musicToPlayName = str(musicToPlayPath.stem)
+
+    cmdToExecute.append(musicToPlayPath)
     
     print(f"\n[*] Playing \"{musicToPlayName}\"")
-    if mpvOptions is None:
-        subprocess.run(["mpv", musicToPlayPath])
-    else:
-        subprocess.run(["mpv", mpvOptions, musicToPlayPath])
+    subprocess.run(cmdToExecute)
 
 if __name__ == "__main__":
     main()
