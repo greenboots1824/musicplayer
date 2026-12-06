@@ -4,6 +4,7 @@ import os
 import sys
 import subprocess
 import argparse
+import shutil
 
 def parserOptions():
     parser = argparse.ArgumentParser(description="A music player written in Python. Created by GreenBoots!",
@@ -42,6 +43,10 @@ def searchMusic(termToSearch):
     return filtered
 
 def main():
+    if shutil.which("mpv") is None:
+        print("[!] MPV wasn't found in the PATH")
+        sys.exit(1)
+
     args = parserOptions()
 
     cmdToExecute = ["mpv"]
